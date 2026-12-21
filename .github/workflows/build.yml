@@ -30,17 +30,21 @@ jobs:
       - name: Extract project
         run: unzip -o ROBIX_Cloud_Build.zip -d robix
 
+      
       - name: Fix Java compatibility
         working-directory: robix
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for p in Path("app").glob("build.gradle*"):
+          for p in Path(".").rglob("build.gradle*"):
               s = p.read_text()
               s = s.replace("VERSION_1_8", "VERSION_17")
+              s = s.replace('"1.8"', '"17"')
+              s = s.replace("'1.8'", "'17'")
               p.write_text(s)
-              print("Fixed:", p)
+              print("Checked:", p)
           PY
+
 
       - name: Build APK
         working-directory: robix
