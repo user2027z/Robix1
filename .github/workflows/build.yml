@@ -46,10 +46,28 @@ jobs:
           PY
 
 
+      
       - name: Force Java 17
         working-directory: robix
         run: |
-          echo 'tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach { sourceCompatibility = "17"; targetCompatibility = "17" }' >> app/build.gradle.kts
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/build.gradle.kts")
+          s = p.read_text()
+          s += """
+          
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          """
+          p.write_text(s)
+          print("Java 17 configured")
+          PY
+
+        
 
       - name: Build APK
         working-directory: robix
